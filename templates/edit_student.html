@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Student</title>
+</head>
+
+<body>
+
+<h1>Edit Student Details</h1>
+
+<form method="POST">
+
+    Student Name:
+
+    <input type="text"
+    name="name"
+    value="{{ student.name }}"
+    required>
+
+    <br><br>
+
+    Roll Number:
+
+    <input type="text"
+    name="roll_no"
+    value="{{ student.roll_no }}"
+    required>
+
+    <br><br>
+
+    Course:
+
+    <input type="text"
+    name="course"
+    value="{{ student.course }}"
+    required>
+
+    <br><br>
+
+    <button type="submit">Update Student</button>
+
+</form>
+
+<br>
+
+<a href="/students">Back to Students</a>
+
+</body>
+</html>

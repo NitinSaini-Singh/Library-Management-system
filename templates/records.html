@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Issue Records</title>
+</head>
+
+<body>
+
+<h1>Library Issue Records</h1>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Issue ID</th>
+        <th>Student Name</th>
+        <th>Book Name</th>
+        <th>Issue Date</th>
+        <th>Return Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for record in records %}
+
+    <tr>
+
+        <td>{{ record.id }}</td>
+
+        <td>{{ record.student_name }}</td>
+
+        <td>{{ record.book_name }}</td>
+
+        <td>{{ record.issue_date }}</td>
+
+        <td>{{ record.return_date }}</td>
+
+        <td>{{ record.status }}</td>
+
+<td>
+
+{% if record.status == 'Issued' %}
+
+<form method="POST"
+action="/return_book/{{ record.id }}">
+
+<button type="submit">Return Book</button>
+
+</form>
+
+{% else %}
+
+Returned
+
+{% endif %}
+
+</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Back to Home</a>
+
+</body>
+
+</html>

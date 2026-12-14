@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Management</title>
+</head>
+
+<body>
+
+<h1>Book Management System</h1>
+
+<hr>
+
+<h2>Add New Book</h2>
+
+<form method="POST">
+
+    <label>Book Name:</label>
+    <input type="text" name="book_name" required>
+
+    <br><br>
+
+    <label>Author:</label>
+    <input type="text" name="author" required>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="0" required>
+
+    <br><br>
+
+    <button type="submit">Add Book</button>
+
+</form>
+
+<hr>
+
+<h2>All Books</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Book Name</th>
+    <th>Author</th>
+    <th>Quantity</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+
+{% for book in books %}
+<td>
+    <a href="/edit_book/{{ book.id }}">Edit</a>
+</td>
+
+<td>
+    <form method="POST"
+    action="/delete_book/{{ book.id }}">
+
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
+<tr>
+    <td>{{ book.id }}</td>
+    <td>{{ book.book_name }}</td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.quantity }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>
